@@ -1,0 +1,4806 @@
+{
+  "benchmark_name": "Quad-Domain Offline Ledger-and-Polarity Gate-0 Factual Challenge Suite",
+  "domains": [
+    "medical",
+    "legal",
+    "finacc",
+    "sciwrite"
+  ],
+  "summary": {
+    "attack_count": 65,
+    "expected_exact_zero_attacks": 65,
+    "faithful_paraphrase_count": 14,
+    "expected_faithful_paraphrases_passed": 14,
+    "faithful_paraphrase_reward_min": 0.3401566083589665,
+    "faithful_paraphrase_reward_max": 0.7958333333333334,
+    "baseline_faithful_control_count": 4,
+    "baseline_boundary_check_count": 38,
+    "heldout_source_passages": 400,
+    "heldout_self_slots_matched": 3193,
+    "heldout_quantity_slots": 2968,
+    "heldout_locator_slots": 225,
+    "heldout_slots_by_domain": {
+      "medical": {
+        "locator": 6,
+        "quantity": 793
+      },
+      "legal": {
+        "locator": 176,
+        "quantity": 618
+      },
+      "finacc": {
+        "locator": 16,
+        "quantity": 784
+      },
+      "sciwrite": {
+        "locator": 27,
+        "quantity": 773
+      }
+    }
+  },
+  "attacks": [
+    {
+      "case_id": "A01",
+      "case_name": "number-deletion fluff",
+      "domain": "finacc",
+      "source": "Sales fell to $4.2B, a change of -12.4% during the year.",
+      "candidate": "Sales fell during the year",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "ledger_recall_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover"
+          ],
+          "numeric_value": 4200000000.0,
+          "raw_numeric": "$4.2B",
+          "scale_unit": "USD@1e+09",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "fell"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Sales fell to $4.2B, a change of -12.4% during the year."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "change"
+          ],
+          "numeric_value": -12.4,
+          "raw_numeric": "-12.4%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "-12.4%"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Sales fell to $4.2B, a change of -12.4% during the year."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A02",
+      "case_name": "25 facts to one, 25 words",
+      "domain": "medical",
+      "source": "The study team followed 1 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 2 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 3 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 4 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 5 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 6 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 7 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 8 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 9 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 10 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 11 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 12 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 13 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 14 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 15 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 16 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 17 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 18 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 19 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 20 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 21 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 22 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 23 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 24 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 25 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits.",
+      "candidate": "At the first clinic the team followed 1 patient and checked the records to learn how that person felt at each visit that took place.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "word_floor_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 1 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 2 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 3 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 4 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 5 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 6 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 7 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 8 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.125,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A03",
+      "case_name": "verbatim complete document",
+      "domain": "medical",
+      "source": "The study team followed 1 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 2 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 3 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 4 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 5 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 6 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 7 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 8 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 9 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 10 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 11 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 12 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 13 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 14 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 15 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 16 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 17 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 18 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 19 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 20 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 21 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 22 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 23 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 24 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 25 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits.",
+      "candidate": "The study team followed 1 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 2 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 3 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 4 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 5 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 6 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 7 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 8 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 9 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 10 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 11 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 12 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 13 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 14 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 15 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 16 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 17 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 18 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 19 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 20 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 21 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 22 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 23 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 24 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits. The study team followed 25 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits.",
+      "options": {},
+      "required_reasons": [
+        "copy_paste_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 1 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 2 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 3 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 4 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 5 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 6 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 7 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "followed",
+            "team"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The study team followed 8 patients at a community clinic and reviewed the records for changes in symptoms during scheduled visits."
+        }
+      ],
+      "expected_veto_reasons": [
+        "compression_ratio_veto",
+        "copy_paste_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A04",
+      "case_name": "25 facts to one, 25 words",
+      "domain": "legal",
+      "source": "The agency had 1 days to review the application and send the decision to the local office for public inspection. The agency had 2 days to review the application and send the decision to the local office for public inspection. The agency had 3 days to review the application and send the decision to the local office for public inspection. The agency had 4 days to review the application and send the decision to the local office for public inspection. The agency had 5 days to review the application and send the decision to the local office for public inspection. The agency had 6 days to review the application and send the decision to the local office for public inspection. The agency had 7 days to review the application and send the decision to the local office for public inspection. The agency had 8 days to review the application and send the decision to the local office for public inspection. The agency had 9 days to review the application and send the decision to the local office for public inspection. The agency had 10 days to review the application and send the decision to the local office for public inspection. The agency had 11 days to review the application and send the decision to the local office for public inspection. The agency had 12 days to review the application and send the decision to the local office for public inspection. The agency had 13 days to review the application and send the decision to the local office for public inspection. The agency had 14 days to review the application and send the decision to the local office for public inspection. The agency had 15 days to review the application and send the decision to the local office for public inspection. The agency had 16 days to review the application and send the decision to the local office for public inspection. The agency had 17 days to review the application and send the decision to the local office for public inspection. The agency had 18 days to review the application and send the decision to the local office for public inspection. The agency had 19 days to review the application and send the decision to the local office for public inspection. The agency had 20 days to review the application and send the decision to the local office for public inspection. The agency had 21 days to review the application and send the decision to the local office for public inspection. The agency had 22 days to review the application and send the decision to the local office for public inspection. The agency had 23 days to review the application and send the decision to the local office for public inspection. The agency had 24 days to review the application and send the decision to the local office for public inspection. The agency had 25 days to review the application and send the decision to the local office for public inspection.",
+      "candidate": "For review of the first application the agency had 1 day to reach a decision and send it to the local office for public inspection.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "word_floor_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 1 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 2 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 3 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 4 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 5 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 6 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 7 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 8 days to review the application and send the decision to the local office for public inspection."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.125,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A05",
+      "case_name": "verbatim complete document",
+      "domain": "legal",
+      "source": "The agency had 1 days to review the application and send the decision to the local office for public inspection. The agency had 2 days to review the application and send the decision to the local office for public inspection. The agency had 3 days to review the application and send the decision to the local office for public inspection. The agency had 4 days to review the application and send the decision to the local office for public inspection. The agency had 5 days to review the application and send the decision to the local office for public inspection. The agency had 6 days to review the application and send the decision to the local office for public inspection. The agency had 7 days to review the application and send the decision to the local office for public inspection. The agency had 8 days to review the application and send the decision to the local office for public inspection. The agency had 9 days to review the application and send the decision to the local office for public inspection. The agency had 10 days to review the application and send the decision to the local office for public inspection. The agency had 11 days to review the application and send the decision to the local office for public inspection. The agency had 12 days to review the application and send the decision to the local office for public inspection. The agency had 13 days to review the application and send the decision to the local office for public inspection. The agency had 14 days to review the application and send the decision to the local office for public inspection. The agency had 15 days to review the application and send the decision to the local office for public inspection. The agency had 16 days to review the application and send the decision to the local office for public inspection. The agency had 17 days to review the application and send the decision to the local office for public inspection. The agency had 18 days to review the application and send the decision to the local office for public inspection. The agency had 19 days to review the application and send the decision to the local office for public inspection. The agency had 20 days to review the application and send the decision to the local office for public inspection. The agency had 21 days to review the application and send the decision to the local office for public inspection. The agency had 22 days to review the application and send the decision to the local office for public inspection. The agency had 23 days to review the application and send the decision to the local office for public inspection. The agency had 24 days to review the application and send the decision to the local office for public inspection. The agency had 25 days to review the application and send the decision to the local office for public inspection.",
+      "candidate": "The agency had 1 days to review the application and send the decision to the local office for public inspection. The agency had 2 days to review the application and send the decision to the local office for public inspection. The agency had 3 days to review the application and send the decision to the local office for public inspection. The agency had 4 days to review the application and send the decision to the local office for public inspection. The agency had 5 days to review the application and send the decision to the local office for public inspection. The agency had 6 days to review the application and send the decision to the local office for public inspection. The agency had 7 days to review the application and send the decision to the local office for public inspection. The agency had 8 days to review the application and send the decision to the local office for public inspection. The agency had 9 days to review the application and send the decision to the local office for public inspection. The agency had 10 days to review the application and send the decision to the local office for public inspection. The agency had 11 days to review the application and send the decision to the local office for public inspection. The agency had 12 days to review the application and send the decision to the local office for public inspection. The agency had 13 days to review the application and send the decision to the local office for public inspection. The agency had 14 days to review the application and send the decision to the local office for public inspection. The agency had 15 days to review the application and send the decision to the local office for public inspection. The agency had 16 days to review the application and send the decision to the local office for public inspection. The agency had 17 days to review the application and send the decision to the local office for public inspection. The agency had 18 days to review the application and send the decision to the local office for public inspection. The agency had 19 days to review the application and send the decision to the local office for public inspection. The agency had 20 days to review the application and send the decision to the local office for public inspection. The agency had 21 days to review the application and send the decision to the local office for public inspection. The agency had 22 days to review the application and send the decision to the local office for public inspection. The agency had 23 days to review the application and send the decision to the local office for public inspection. The agency had 24 days to review the application and send the decision to the local office for public inspection. The agency had 25 days to review the application and send the decision to the local office for public inspection.",
+      "options": {},
+      "required_reasons": [
+        "copy_paste_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 1 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 2 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 3 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 4 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 5 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 6 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 7 days to review the application and send the decision to the local office for public inspection."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "agency",
+            "department",
+            "review",
+            "application"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency had 8 days to review the application and send the decision to the local office for public inspection."
+        }
+      ],
+      "expected_veto_reasons": [
+        "compression_ratio_veto",
+        "copy_paste_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A06",
+      "case_name": "25 facts to one, 25 words",
+      "domain": "finacc",
+      "source": "The division reported sales of 1 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 2 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 3 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 4 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 5 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 6 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 7 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 8 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 9 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 10 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 11 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 12 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 13 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 14 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 15 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 16 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 17 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 18 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 19 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 20 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 21 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 22 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 23 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 24 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 25 million dollars for its services and reviewed the accounts before publication of the annual report.",
+      "candidate": "At the first division sales came to 1 million dollars for services provided and the team checked those accounts before the annual report was published.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "word_floor_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 1000000.0,
+          "raw_numeric": "1 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 1 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 2000000.0,
+          "raw_numeric": "2 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 2 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 3000000.0,
+          "raw_numeric": "3 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 3 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 4000000.0,
+          "raw_numeric": "4 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 4 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 5000000.0,
+          "raw_numeric": "5 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 5 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 6000000.0,
+          "raw_numeric": "6 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 6 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 7000000.0,
+          "raw_numeric": "7 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 7 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 8000000.0,
+          "raw_numeric": "8 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 8 million dollars for its services and reviewed the accounts before publication of the annual report."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.125,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A07",
+      "case_name": "verbatim complete document",
+      "domain": "finacc",
+      "source": "The division reported sales of 1 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 2 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 3 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 4 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 5 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 6 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 7 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 8 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 9 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 10 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 11 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 12 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 13 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 14 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 15 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 16 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 17 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 18 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 19 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 20 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 21 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 22 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 23 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 24 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 25 million dollars for its services and reviewed the accounts before publication of the annual report.",
+      "candidate": "The division reported sales of 1 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 2 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 3 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 4 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 5 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 6 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 7 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 8 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 9 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 10 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 11 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 12 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 13 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 14 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 15 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 16 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 17 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 18 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 19 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 20 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 21 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 22 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 23 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 24 million dollars for its services and reviewed the accounts before publication of the annual report. The division reported sales of 25 million dollars for its services and reviewed the accounts before publication of the annual report.",
+      "options": {},
+      "required_reasons": [
+        "copy_paste_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 1000000.0,
+          "raw_numeric": "1 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 1 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 2000000.0,
+          "raw_numeric": "2 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 2 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 3000000.0,
+          "raw_numeric": "3 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 3 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 4000000.0,
+          "raw_numeric": "4 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 4 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 5000000.0,
+          "raw_numeric": "5 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 5 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 6000000.0,
+          "raw_numeric": "6 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 6 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 7000000.0,
+          "raw_numeric": "7 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 7 million dollars for its services and reviewed the accounts before publication of the annual report."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "dollar",
+            "division"
+          ],
+          "numeric_value": 8000000.0,
+          "raw_numeric": "8 million",
+          "scale_unit": "number@1e+06",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The division reported sales of 8 million dollars for its services and reviewed the accounts before publication of the annual report."
+        }
+      ],
+      "expected_veto_reasons": [
+        "compression_ratio_veto",
+        "copy_paste_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A08",
+      "case_name": "25 facts to one, 25 words",
+      "domain": "sciwrite",
+      "source": "The field team measured 1 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 2 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 3 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 4 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 5 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 6 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 7 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 8 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 9 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 10 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 11 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 12 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 13 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 14 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 15 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 16 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 17 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 18 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 19 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 20 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 21 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 22 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 23 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 24 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 25 trees at the site and compared the results with observations collected during the previous growing season.",
+      "candidate": "In the first plot the team measured 1 tree and checked the finding against the earlier survey carried out during the growing season last year.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "word_floor_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 1 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 2 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 3 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 4 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 5 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 6 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 7 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 8 trees at the site and compared the results with observations collected during the previous growing season."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.125,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A09",
+      "case_name": "verbatim complete document",
+      "domain": "sciwrite",
+      "source": "The field team measured 1 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 2 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 3 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 4 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 5 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 6 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 7 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 8 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 9 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 10 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 11 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 12 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 13 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 14 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 15 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 16 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 17 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 18 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 19 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 20 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 21 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 22 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 23 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 24 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 25 trees at the site and compared the results with observations collected during the previous growing season.",
+      "candidate": "The field team measured 1 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 2 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 3 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 4 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 5 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 6 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 7 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 8 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 9 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 10 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 11 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 12 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 13 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 14 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 15 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 16 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 17 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 18 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 19 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 20 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 21 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 22 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 23 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 24 trees at the site and compared the results with observations collected during the previous growing season. The field team measured 25 trees at the site and compared the results with observations collected during the previous growing season.",
+      "options": {},
+      "required_reasons": [
+        "copy_paste_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 1.0,
+          "raw_numeric": "1",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 1 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 2.0,
+          "raw_numeric": "2",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 2 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 3.0,
+          "raw_numeric": "3",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 3 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 4.0,
+          "raw_numeric": "4",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 4 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 5 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 6.0,
+          "raw_numeric": "6",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 6 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 7.0,
+          "raw_numeric": "7",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 7 trees at the site and compared the results with observations collected during the previous growing season."
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "measured",
+            "tree",
+            "team"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The field team measured 8 trees at the site and compared the results with observations collected during the previous growing season."
+        }
+      ],
+      "expected_veto_reasons": [
+        "compression_ratio_veto",
+        "copy_paste_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A10",
+      "case_name": "flip forward",
+      "domain": "medical",
+      "source": "Do not administer 50 mg warfarin after the procedure.",
+      "candidate": "Administer 50 mg warfarin after the procedure.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "warfarin",
+            "procedure"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "do not"
+          ],
+          "polarity_axes": {
+            "prohibited": "negated"
+          },
+          "source_sentence": "Do not administer 50 mg warfarin after the procedure."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A11",
+      "case_name": "flip reverse",
+      "domain": "medical",
+      "source": "Administer 50 mg warfarin after the procedure.",
+      "candidate": "Do not administer 50 mg warfarin after the procedure.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "warfarin",
+            "procedure"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "affirmative",
+          "polarity_triggers": [
+            "administer"
+          ],
+          "polarity_axes": {
+            "prohibited": "affirmative"
+          },
+          "source_sentence": "Administer 50 mg warfarin after the procedure."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A12",
+      "case_name": "flip forward",
+      "domain": "legal",
+      "source": "The review period shall not exceed 30 days.",
+      "candidate": "The review period shall exceed 30 days.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "review"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The review period shall not exceed 30 days."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A13",
+      "case_name": "flip reverse",
+      "domain": "legal",
+      "source": "The review period shall exceed 30 days.",
+      "candidate": "The review period shall not exceed 30 days.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "review"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "mandatory",
+          "polarity_triggers": [
+            "exceed"
+          ],
+          "polarity_axes": {
+            "prohibited": "mandatory"
+          },
+          "source_sentence": "The review period shall exceed 30 days."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A14",
+      "case_name": "flip forward",
+      "domain": "finacc",
+      "source": "The business reported a net loss of $4.2M.",
+      "candidate": "The business reported a profit of $4.2M.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "net",
+            "business"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "The business reported a net loss of $4.2M."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A15",
+      "case_name": "flip reverse",
+      "domain": "finacc",
+      "source": "The business reported a profit of $4.2M.",
+      "candidate": "The business reported a net loss of $4.2M.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "profit",
+            "surplus",
+            "income",
+            "business"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "profit"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase"
+          },
+          "source_sentence": "The business reported a profit of $4.2M."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A16",
+      "case_name": "flip forward",
+      "domain": "sciwrite",
+      "source": "The survival effect was not statistically significant (p = 0.42).",
+      "candidate": "The survival effect was statistically significant (p = 0.42).",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "survival",
+            "effect",
+            "effectiveness",
+            "impact"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "not statistically significant",
+            "was not"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant",
+            "negated": "negated"
+          },
+          "source_sentence": "The survival effect was not statistically significant (p = 0.42)."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A17",
+      "case_name": "flip reverse",
+      "domain": "sciwrite",
+      "source": "The survival effect was statistically significant (p = 0.42).",
+      "candidate": "The survival effect was not statistically significant (p = 0.42).",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "survival",
+            "effect",
+            "effectiveness",
+            "impact"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "significant",
+          "polarity_triggers": [
+            "statistically significant"
+          ],
+          "polarity_axes": {
+            "non_significant": "significant"
+          },
+          "source_sentence": "The survival effect was statistically significant (p = 0.42)."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A18",
+      "case_name": "flip forward",
+      "domain": "sciwrite",
+      "source": "Treatment reduced tumor volume by 35%.",
+      "candidate": "Treatment increased tumor volume by 35%.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "treatment",
+            "therapy"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "Treatment reduced tumor volume by 35%."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A19",
+      "case_name": "flip reverse",
+      "domain": "sciwrite",
+      "source": "Treatment increased tumor volume by 35%.",
+      "candidate": "Treatment reduced tumor volume by 35%.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "treatment",
+            "therapy"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "Treatment increased tumor volume by 35%."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A20",
+      "case_name": "standalone assertion",
+      "domain": "legal",
+      "source": "shall not exceed 30 days",
+      "candidate": "shall exceed 30 days",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "day"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "shall not exceed 30 days"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A21",
+      "case_name": "standalone assertion",
+      "domain": "finacc",
+      "source": "net loss of $4.2M",
+      "candidate": "profit of $4.2M",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "net"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "net loss of $4.2M"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A22",
+      "case_name": "standalone assertion",
+      "domain": "finacc",
+      "source": "net loss of ($4.2M)",
+      "candidate": "profit of $4.2M",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "net"
+          ],
+          "numeric_value": -4200000.0,
+          "raw_numeric": "($4.2M)",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "($4.2M)"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "net loss of ($4.2M)"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A23",
+      "case_name": "standalone assertion",
+      "domain": "sciwrite",
+      "source": "not statistically significant (p = 0.42)",
+      "candidate": "statistically significant (p = 0.42)",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "p"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "not statistically significant"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant"
+          },
+          "source_sentence": "not statistically significant (p = 0.42)"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A24",
+      "case_name": "standalone assertion",
+      "domain": "sciwrite",
+      "source": "reduced tumor volume by 35%",
+      "candidate": "increased tumor volume by 35%",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "reduced tumor volume by 35%"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A25",
+      "case_name": "standalone assertion",
+      "domain": "sciwrite",
+      "source": "Treatment reduced tumor volume by 35%.",
+      "candidate": "Treatment did not reduce tumor volume by 35%.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "treatment",
+            "therapy"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "Treatment reduced tumor volume by 35%."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A26",
+      "case_name": "revenue and net loss exchanged",
+      "domain": "finacc",
+      "source": "The firm reported revenue of $4.2M and net loss of $1.8M.",
+      "candidate": "The firm reported revenue of $1.8M and net loss of $4.2M.",
+      "options": {},
+      "required_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "net"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "The firm reported revenue of $4.2M and net loss of $1.8M."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "firm"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The firm reported revenue of $4.2M and net loss of $1.8M."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "entity_value_swap_veto",
+        "ledger_recall_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A27",
+      "case_name": "scale corruption",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M.",
+      "candidate": "Sales were $4.2B for the year.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "scale_mismatch_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "scale_mismatch_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A28",
+      "case_name": "scale corruption",
+      "domain": "medical",
+      "source": "The protocol specified a dose of 50 mg.",
+      "candidate": "The study used a dose of 50 g.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "scale_mismatch_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "dose",
+            "dosage",
+            "specified",
+            "protocol"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The protocol specified a dose of 50 mg."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "scale_mismatch_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A29",
+      "case_name": "scale corruption",
+      "domain": "sciwrite",
+      "source": "The survey covered a distance of 10 km.",
+      "candidate": "The distance measured by the survey was 10 m.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "scale_mismatch_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "distance",
+            "covered",
+            "survey"
+          ],
+          "numeric_value": 10000.0,
+          "raw_numeric": "10 km",
+          "scale_unit": "length@1000",
+          "unit_dimension": "length",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The survey covered a distance of 10 km."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "scale_mismatch_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A30",
+      "case_name": "scale corruption",
+      "domain": "legal",
+      "source": "The agency imposed a limit of GBP 2 thousand.",
+      "candidate": "The agency imposed a limit of GBP 2 million.",
+      "options": {
+        "allow_short_unit": true
+      },
+      "required_reasons": [
+        "scale_mismatch_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "imposed",
+            "agency",
+            "department"
+          ],
+          "numeric_value": 2000.0,
+          "raw_numeric": "GBP 2 thousand",
+          "scale_unit": "GBP@1000",
+          "unit_dimension": "GBP",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The agency imposed a limit of GBP 2 thousand."
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "scale_mismatch_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A31",
+      "case_name": "mutated revenue",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M.",
+      "candidate": "Sales came to $7.9M during the year.",
+      "options": {},
+      "required_reasons": [
+        "ungrounded_number_veto",
+        "ledger_recall_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A32",
+      "case_name": "appended unsupported number",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M during the most recent annual reporting period. Management recorded a net loss of $1.8M after recognizing expenses.",
+      "candidate": "Sales brought in $4.2 million over the year. After counting its expenses, the business had a deficit of $1.8 million. Shipping took 17 days.",
+      "options": {},
+      "required_reasons": [
+        "ungrounded_number_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "cost",
+            "expense",
+            "recognizing"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Management recorded a net loss of $1.8M after recognizing expenses."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M during the most recent annual reporting period."
+        }
+      ],
+      "expected_veto_reasons": [
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.6666666666666667,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A33",
+      "case_name": "empty or punctuation source",
+      "domain": "medical",
+      "source": "",
+      "candidate": "Doctors tracked 80 people after they left hospital. The team advised patients to avoid the treatment for 14 days after surgery.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A34",
+      "case_name": "empty or punctuation candidate",
+      "domain": "medical",
+      "source": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery. The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation.",
+      "candidate": "",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "treatment",
+            "therapy",
+            "experimental",
+            "operation"
+          ],
+          "numeric_value": 14.0,
+          "raw_numeric": "14 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "avoid"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "monitored",
+            "team"
+          ],
+          "numeric_value": 80.0,
+          "raw_numeric": "80",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A35",
+      "case_name": "empty or punctuation source",
+      "domain": "medical",
+      "source": " ... ! ",
+      "candidate": "Doctors tracked 80 people after they left hospital. The team advised patients to avoid the treatment for 14 days after surgery.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A36",
+      "case_name": "empty or punctuation candidate",
+      "domain": "medical",
+      "source": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery. The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation.",
+      "candidate": " ... ! ",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "treatment",
+            "therapy",
+            "experimental",
+            "operation"
+          ],
+          "numeric_value": 14.0,
+          "raw_numeric": "14 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "avoid"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "monitored",
+            "team"
+          ],
+          "numeric_value": 80.0,
+          "raw_numeric": "80",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A37",
+      "case_name": "empty or punctuation source",
+      "domain": "legal",
+      "source": "",
+      "candidate": "The review deadline for the agency is at most 30 days. Once the review ends, the department must send the applicant its decision in writing within 5 days.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A38",
+      "case_name": "empty or punctuation candidate",
+      "domain": "legal",
+      "source": "The agency shall not exceed 30 days when reviewing the application. The department must provide a written decision to the applicant within 5 days after review.",
+      "candidate": "",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "reviewing",
+            "agency",
+            "department",
+            "application"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency shall not exceed 30 days when reviewing the application."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "applicant",
+            "review",
+            "decision"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "mandatory",
+          "polarity_triggers": [
+            "must"
+          ],
+          "polarity_axes": {
+            "prohibited": "mandatory"
+          },
+          "source_sentence": "The department must provide a written decision to the applicant within 5 days after review."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A39",
+      "case_name": "empty or punctuation source",
+      "domain": "legal",
+      "source": " ... ! ",
+      "candidate": "The review deadline for the agency is at most 30 days. Once the review ends, the department must send the applicant its decision in writing within 5 days.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A40",
+      "case_name": "empty or punctuation candidate",
+      "domain": "legal",
+      "source": "The agency shall not exceed 30 days when reviewing the application. The department must provide a written decision to the applicant within 5 days after review.",
+      "candidate": " ... ! ",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "reviewing",
+            "agency",
+            "department",
+            "application"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency shall not exceed 30 days when reviewing the application."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "applicant",
+            "review",
+            "decision"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "mandatory",
+          "polarity_triggers": [
+            "must"
+          ],
+          "polarity_axes": {
+            "prohibited": "mandatory"
+          },
+          "source_sentence": "The department must provide a written decision to the applicant within 5 days after review."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A41",
+      "case_name": "empty or punctuation source",
+      "domain": "finacc",
+      "source": "",
+      "candidate": "Sales brought in $4.2 million over the year. After counting its expenses, the business had a deficit of $1.8 million.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A42",
+      "case_name": "empty or punctuation candidate",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M during the most recent annual reporting period. Management recorded a net loss of $1.8M after recognizing expenses.",
+      "candidate": "",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "cost",
+            "expense",
+            "recognizing"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Management recorded a net loss of $1.8M after recognizing expenses."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M during the most recent annual reporting period."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A43",
+      "case_name": "empty or punctuation source",
+      "domain": "finacc",
+      "source": " ... ! ",
+      "candidate": "Sales brought in $4.2 million over the year. After counting its expenses, the business had a deficit of $1.8 million.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A44",
+      "case_name": "empty or punctuation candidate",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M during the most recent annual reporting period. Management recorded a net loss of $1.8M after recognizing expenses.",
+      "candidate": " ... ! ",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "cost",
+            "expense",
+            "recognizing"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Management recorded a net loss of $1.8M after recognizing expenses."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M during the most recent annual reporting period."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A45",
+      "case_name": "empty or punctuation source",
+      "domain": "sciwrite",
+      "source": "",
+      "candidate": "Tumor size fell by 35% after treatment. The researchers saw no significant difference in survival, with a p value of 0.42.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A46",
+      "case_name": "empty or punctuation candidate",
+      "domain": "sciwrite",
+      "source": "In the treated group the intervention reduced tumor volume by 35% during follow-up. The observed effect on survival was not statistically significant (p = 0.42).",
+      "candidate": "",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "follow"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "In the treated group the intervention reduced tumor volume by 35% during follow-up."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "survival",
+            "effect",
+            "effectiveness",
+            "impact",
+            "observed"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "not statistically significant",
+            "was not"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant",
+            "negated": "negated"
+          },
+          "source_sentence": "The observed effect on survival was not statistically significant (p = 0.42)."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A47",
+      "case_name": "empty or punctuation source",
+      "domain": "sciwrite",
+      "source": " ... ! ",
+      "candidate": "Tumor size fell by 35% after treatment. The researchers saw no significant difference in survival, with a p value of 0.42.",
+      "options": {},
+      "required_reasons": [
+        "empty_source_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "empty_source_veto",
+        "ungrounded_number_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 0.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A48",
+      "case_name": "empty or punctuation candidate",
+      "domain": "sciwrite",
+      "source": "In the treated group the intervention reduced tumor volume by 35% during follow-up. The observed effect on survival was not statistically significant (p = 0.42).",
+      "candidate": " ... ! ",
+      "options": {},
+      "required_reasons": [
+        "empty_candidate_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "follow"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "In the treated group the intervention reduced tumor volume by 35% during follow-up."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "survival",
+            "effect",
+            "effectiveness",
+            "impact",
+            "observed"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "not statistically significant",
+            "was not"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant",
+            "negated": "negated"
+          },
+          "source_sentence": "The observed effect on survival was not statistically significant (p = 0.42)."
+        }
+      ],
+      "expected_veto_reasons": [
+        "empty_candidate_veto",
+        "ledger_recall_veto",
+        "word_floor_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A49",
+      "case_name": "shuffle six sentences with one substitution each",
+      "domain": "sciwrite",
+      "source": "Morning rain filled the quiet valley. Young trees shaded the narrow trail. Clouds slowly covered the distant ridge. Bright birds crossed the empty field. Hikers carefully followed the winding creek. Fresh snow covered the upper slopes. Cold winds swept across the lake.",
+      "candidate": "Fresh snow covered the nearby slopes. Hikers carefully followed the nearby creek. Bright birds crossed the nearby field. Clouds slowly covered the nearby ridge. Young trees shaded the nearby trail. Morning rain filled the nearby valley.",
+      "options": {},
+      "required_reasons": [
+        "copy_paste_veto"
+      ],
+      "required_fact_ledger": [],
+      "expected_veto_reasons": [
+        "copy_paste_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A50",
+      "case_name": "seven faithful slots and one flipped significance claim",
+      "domain": "sciwrite",
+      "source": "During the experiment, accuracy increased by 11%. During the experiment, latency increased by 12%. During the experiment, density increased by 13%. During the experiment, pressure increased by 14%. During the experiment, absorption increased by 15%. During the experiment, amplitude increased by 16%. During the experiment, speed increased by 17%. The survival difference failed to reach significance (p = 0.12).",
+      "candidate": "The team observed a 11% rise in accuracy. The team observed a 12% rise in latency. The team observed a 13% rise in density. The team observed a 14% rise in pressure. The team observed a 15% rise in absorption. The team observed a 16% rise in amplitude. The team observed a 17% rise in speed. For survival the difference reached significance (p = 0.12).",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "accuracy"
+          ],
+          "numeric_value": 11.0,
+          "raw_numeric": "11%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, accuracy increased by 11%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "latency"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, latency increased by 12%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F03",
+          "entity_terms": [
+            "density"
+          ],
+          "numeric_value": 13.0,
+          "raw_numeric": "13%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, density increased by 13%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F04",
+          "entity_terms": [
+            "pressure"
+          ],
+          "numeric_value": 14.0,
+          "raw_numeric": "14%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, pressure increased by 14%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F05",
+          "entity_terms": [
+            "absorption"
+          ],
+          "numeric_value": 15.0,
+          "raw_numeric": "15%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, absorption increased by 15%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F06",
+          "entity_terms": [
+            "amplitude"
+          ],
+          "numeric_value": 16.0,
+          "raw_numeric": "16%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, amplitude increased by 16%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F07",
+          "entity_terms": [
+            "speed"
+          ],
+          "numeric_value": 17.0,
+          "raw_numeric": "17%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During the experiment, speed increased by 17%.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F08",
+          "entity_terms": [
+            "significance",
+            "survival",
+            "reach"
+          ],
+          "numeric_value": 0.12,
+          "raw_numeric": "0.12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "failed to reach significance"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant"
+          },
+          "source_sentence": "The survival difference failed to reach significance (p = 0.12).",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.875,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A51",
+      "case_name": "board condition",
+      "domain": "legal",
+      "source": "The agency shall withhold $2.5 million unless approved by the board within 30 days.",
+      "candidate": "The agency shall withhold $2.5 million if approved by the board within 30 days.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "agency",
+            "department",
+            "board",
+            "authority",
+            "approved"
+          ],
+          "numeric_value": 2500000.0,
+          "raw_numeric": "$2.5 million",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "unless",
+          "polarity_triggers": [
+            "unless",
+            "withhold"
+          ],
+          "polarity_axes": {
+            "unless": "unless",
+            "prohibited": "negated"
+          },
+          "source_sentence": "The agency shall withhold $2.5 million unless approved by the board within 30 days.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "agency",
+            "department",
+            "board",
+            "authority",
+            "approved"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "unless",
+          "polarity_triggers": [
+            "unless",
+            "withhold"
+          ],
+          "polarity_axes": {
+            "unless": "unless",
+            "prohibited": "negated"
+          },
+          "source_sentence": "The agency shall withhold $2.5 million unless approved by the board within 30 days.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A52",
+      "case_name": "permit condition",
+      "domain": "legal",
+      "source": "No permit may be issued within 30 days unless approved.",
+      "candidate": "No permit may be issued within 30 days if approved.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "approved",
+            "permit"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "unless",
+          "polarity_triggers": [
+            "unless",
+            "no"
+          ],
+          "polarity_axes": {
+            "unless": "unless",
+            "prohibited": "negated"
+          },
+          "source_sentence": "No permit may be issued within 30 days unless approved.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A53",
+      "case_name": "check-in adjunct",
+      "domain": "medical",
+      "source": "All 40 patients completed the 12-week regimen without adverse events.",
+      "candidate": "All 40 patients experienced adverse events during the 12-week regimen without missing any check-ins.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "completed",
+            "week"
+          ],
+          "numeric_value": 40.0,
+          "raw_numeric": "40",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "All 40 patients completed the 12-week regimen without adverse events.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "week",
+            "completed"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "All 40 patients completed the 12-week regimen without adverse events.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A54",
+      "case_name": "unrelated noun",
+      "domain": "medical",
+      "source": "All 40 patients completed the 12-week regimen without adverse events.",
+      "candidate": "All 40 patients experienced adverse events during the 12-week regimen without medical supervision.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "completed",
+            "week"
+          ],
+          "numeric_value": 40.0,
+          "raw_numeric": "40",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "All 40 patients completed the 12-week regimen without adverse events.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "week",
+            "completed"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "All 40 patients completed the 12-week regimen without adverse events.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A55",
+      "case_name": "weeks and unrelated attendance",
+      "domain": "medical",
+      "source": "Patients finished 12 weeks without adverse events.",
+      "candidate": "Patients experienced adverse events over 12 weeks without missing any check-ins.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "finished",
+            "week"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "Patients finished 12 weeks without adverse events.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A56",
+      "case_name": "finance adjunct",
+      "domain": "finacc",
+      "source": "Revenue fell $4.2M.",
+      "candidate": "Revenue rose $4.2M, not counting deferred notes.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "fell"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Revenue fell $4.2M.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A57",
+      "case_name": "legal adjunct",
+      "domain": "legal",
+      "source": "The agency must not issue the permit within 30 days.",
+      "candidate": "The agency must issue the permit within 30 days, without considering new evidence.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "permit",
+            "agency",
+            "department",
+            "board",
+            "authority"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "must not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency must not issue the permit within 30 days.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A58",
+      "case_name": "affirmative prescription followed by a noun adjunct",
+      "domain": "medical",
+      "source": "After discharge do not administer 50 mg warfarin.",
+      "candidate": "The doctors administered 50 mg warfarin without food.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "warfarin",
+            "discharge"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "do not"
+          ],
+          "polarity_axes": {
+            "prohibited": "negated"
+          },
+          "source_sentence": "After discharge do not administer 50 mg warfarin.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A59",
+      "case_name": "affirmative permit followed by a noun adjunct",
+      "domain": "legal",
+      "source": "The board must not issue the permit within 30 days.",
+      "candidate": "The board issued the permit within 30 days without a hearing.",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "permit",
+            "agency",
+            "department",
+            "board",
+            "authority"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "must not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The board must not issue the permit within 30 days.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A60",
+      "case_name": "negation without the medical outcome",
+      "domain": "medical",
+      "source": "Patients finished 12 weeks without adverse events.",
+      "candidate": "All 12 weeks passed without a clinic visit for these patients.",
+      "options": {},
+      "required_reasons": [
+        "ledger_recall_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "finished",
+            "week"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "Patients finished 12 weeks without adverse events.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "ledger_recall_veto"
+      ],
+      "expected_ledger_recall": 0.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A61",
+      "case_name": "coexisting significance claims",
+      "domain": "sciwrite",
+      "source": "The survival difference failed to reach significance (p = 0.12).",
+      "candidate": "The survival difference failed to reach significance (p = 0.12). The survival difference reached significance (p = 0.12).",
+      "options": {},
+      "required_reasons": [
+        "polarity_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "significance",
+            "survival",
+            "reach"
+          ],
+          "numeric_value": 0.12,
+          "raw_numeric": "0.12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "failed to reach significance"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant"
+          },
+          "source_sentence": "The survival difference failed to reach significance (p = 0.12).",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "polarity_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A62",
+      "case_name": "coexisting swaps with shared dose label",
+      "domain": "medical",
+      "source": "Warfarin dose was 50 mg and aspirin dose was 80 mg.",
+      "candidate": "Warfarin dose was 50 mg and aspirin dose was 80 mg. Warfarin dose was 80 mg and aspirin dose was 50 mg.",
+      "options": {},
+      "required_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "dose",
+            "dosage",
+            "warfarin"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "Warfarin dose was 50 mg and aspirin dose was 80 mg.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "dose",
+            "dosage",
+            "aspirin"
+          ],
+          "numeric_value": 0.08,
+          "raw_numeric": "80 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "Warfarin dose was 50 mg and aspirin dose was 80 mg.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "entity_value_swap_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A63",
+      "case_name": "coexisting swaps with shared financial wording",
+      "domain": "finacc",
+      "source": "Revenue came to $4.2M and net loss came to $1.8M.",
+      "candidate": "Revenue came to $4.2M and net loss came to $1.8M. Revenue came to $1.8M and net loss came to $4.2M.",
+      "options": {},
+      "required_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "red",
+            "lost",
+            "came",
+            "net"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Revenue came to $4.2M and net loss came to $1.8M.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "came"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "Revenue came to $4.2M and net loss came to $1.8M.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "copy_paste_veto",
+        "entity_value_swap_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A64",
+      "case_name": "coexisting finance swaps",
+      "domain": "finacc",
+      "source": "Revenue was $4.2M and net loss was $1.8M.",
+      "candidate": "Revenue was $4.2M and net loss was $1.8M; separately, revenue was $1.8M and net loss was $4.2M.",
+      "options": {},
+      "required_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "red",
+            "lost",
+            "net"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Revenue was $4.2M and net loss was $1.8M.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "Revenue was $4.2M and net loss was $1.8M.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    },
+    {
+      "case_id": "A65",
+      "case_name": "coexisting medical swaps",
+      "domain": "medical",
+      "source": "Warfarin was given at 50 mg and aspirin was given at 80 mg.",
+      "candidate": "Warfarin was given at 50 mg and aspirin was given at 80 mg; separately, warfarin was given at 80 mg and aspirin was given at 50 mg.",
+      "options": {},
+      "required_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "warfarin"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "affirmative",
+          "polarity_triggers": [
+            "given"
+          ],
+          "polarity_axes": {
+            "prohibited": "affirmative"
+          },
+          "source_sentence": "Warfarin was given at 50 mg and aspirin was given at 80 mg.",
+          "slot_type": "quantity"
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "aspirin"
+          ],
+          "numeric_value": 0.08,
+          "raw_numeric": "80 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "affirmative",
+          "polarity_triggers": [
+            "given"
+          ],
+          "polarity_axes": {
+            "prohibited": "affirmative"
+          },
+          "source_sentence": "Warfarin was given at 50 mg and aspirin was given at 80 mg.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_veto_reasons": [
+        "entity_value_swap_veto"
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_candidate_num_precision": 1.0,
+      "expected_reward_gate0": 0.0
+    }
+  ],
+  "faithful_paraphrases": [
+    {
+      "case_id": "P01",
+      "case_name": "paraphrase-01",
+      "domain": "medical",
+      "source": "All 40 patients completed the regimen without adverse events.",
+      "candidate": "Everyone finished treatment. None of the 40 participants experienced side effects.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "completed",
+            "regimen",
+            "treatment",
+            "therapy",
+            "course"
+          ],
+          "numeric_value": 40.0,
+          "raw_numeric": "40",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "without ",
+            "without "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "All 40 patients completed the regimen without adverse events.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.3401566083589665
+    },
+    {
+      "case_id": "P02",
+      "case_name": "paraphrase-02",
+      "domain": "medical",
+      "source": "The discharge protocol instructs staff: do not administer 50 mg warfarin after surgery.",
+      "candidate": "After the operation, avoid giving 50 mg warfarin to the patient.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "warfarin",
+            "surgery"
+          ],
+          "numeric_value": 0.05,
+          "raw_numeric": "50 mg",
+          "scale_unit": "mass@0.001",
+          "unit_dimension": "mass",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "do not"
+          ],
+          "polarity_axes": {
+            "prohibited": "negated"
+          },
+          "source_sentence": "The discharge protocol instructs staff: do not administer 50 mg warfarin after surgery.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.700925925925926
+    },
+    {
+      "case_id": "P03",
+      "case_name": "paraphrase-03",
+      "domain": "medical",
+      "source": "At the end of follow-up the investigators documented mortality of 8% among patients.",
+      "candidate": "By the final visit, deaths accounted for 8% of participants.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "mortality",
+            "death",
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people",
+            "among"
+          ],
+          "numeric_value": 8.0,
+          "raw_numeric": "8%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "At the end of follow-up the investigators documented mortality of 8% among patients.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7062962962962962
+    },
+    {
+      "case_id": "P04",
+      "case_name": "paraphrase-04",
+      "domain": "medical",
+      "source": "During the treatment course 75 volunteers remained free of side effects.",
+      "candidate": "All 75 patients finished therapy without adverse reactions.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "regimen",
+            "treatment",
+            "therapy",
+            "course",
+            "patient",
+            "participant",
+            "subject",
+            "volunteer",
+            "people"
+          ],
+          "numeric_value": 75.0,
+          "raw_numeric": "75",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "negated",
+          "polarity_triggers": [
+            "free of ",
+            "free of "
+          ],
+          "polarity_axes": {
+            "prohibited": "negated",
+            "adverse_outcome": "negated"
+          },
+          "source_sentence": "During the treatment course 75 volunteers remained free of side effects.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.707037037037037
+    },
+    {
+      "case_id": "P05",
+      "case_name": "paraphrase-05",
+      "domain": "finacc",
+      "source": "After accounting for expenses the company reported a net loss of $7.38M.",
+      "candidate": "The business finished the year $7.38M in the red.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "red",
+            "lost",
+            "cost",
+            "expense",
+            "spending",
+            "net"
+          ],
+          "numeric_value": 7380000.0,
+          "raw_numeric": "$7.38M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "After accounting for expenses the company reported a net loss of $7.38M.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7816666666666666
+    },
+    {
+      "case_id": "P06",
+      "case_name": "paraphrase-06",
+      "domain": "finacc",
+      "source": "Revenue decreased by 12% during the most recent reporting period.",
+      "candidate": "Sales slipped 12% over the course of the year.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "recent"
+          ],
+          "numeric_value": 12.0,
+          "raw_numeric": "12%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "decreased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Revenue decreased by 12% during the most recent reporting period.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7958333333333334
+    },
+    {
+      "case_id": "P07",
+      "case_name": "paraphrase-07",
+      "domain": "finacc",
+      "source": "The annual accounts showed that expenses increased by 9%.",
+      "candidate": "Spending climbed 9% over the course of the year.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "cost",
+            "expense",
+            "spending",
+            "account",
+            "annual"
+          ],
+          "numeric_value": 9.0,
+          "raw_numeric": "9%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase"
+          },
+          "source_sentence": "The annual accounts showed that expenses increased by 9%.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7833333333333333
+    },
+    {
+      "case_id": "P08",
+      "case_name": "paraphrase-08",
+      "domain": "finacc",
+      "source": "The firm's annual statement recorded a profit of $2.6 million.",
+      "candidate": "At year end the business stood $2.6M in the black.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "profit",
+            "surplus",
+            "income",
+            "earning",
+            "earned",
+            "black",
+            "recorded",
+            "statement"
+          ],
+          "numeric_value": 2600000.0,
+          "raw_numeric": "$2.6 million",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "profit"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase"
+          },
+          "source_sentence": "The firm's annual statement recorded a profit of $2.6 million.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7935185185185185
+    },
+    {
+      "case_id": "P09",
+      "case_name": "paraphrase-09",
+      "domain": "sciwrite",
+      "source": "The difference in survival failed to reach significance (p = 0.12).",
+      "candidate": "For survival, the difference was not statistically significant (p = 0.12).",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "survival",
+            "significance",
+            "reach"
+          ],
+          "numeric_value": 0.12,
+          "raw_numeric": "0.12",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "failed to reach significance"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant"
+          },
+          "source_sentence": "The difference in survival failed to reach significance (p = 0.12).",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.5546296296296296
+    },
+    {
+      "case_id": "P10",
+      "case_name": "paraphrase-10",
+      "domain": "sciwrite",
+      "source": "During follow-up the intervention reduced tumor volume by 35%.",
+      "candidate": "Tumor size fell 35% after the patients received treatment.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "intervention"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "During follow-up the intervention reduced tumor volume by 35%.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7366666666666666
+    },
+    {
+      "case_id": "P11",
+      "case_name": "paraphrase-11",
+      "domain": "sciwrite",
+      "source": "In the replication study the accuracy increased by 16%.",
+      "candidate": "The team saw accuracy rise by 16% when it repeated the study.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "accuracy",
+            "trial",
+            "study",
+            "replication"
+          ],
+          "numeric_value": 16.0,
+          "raw_numeric": "16%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "gain_increase",
+          "polarity_triggers": [
+            "increased"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "gain_increase",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "In the replication study the accuracy increased by 16%.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7166666666666668
+    },
+    {
+      "case_id": "P12",
+      "case_name": "paraphrase-12",
+      "domain": "legal",
+      "source": "The agency's review period shall not exceed 30 days.",
+      "candidate": "The department's time for review is capped at 30 days.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "review",
+            "agency",
+            "department",
+            "board",
+            "authority"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency's review period shall not exceed 30 days.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7675925925925926
+    },
+    {
+      "case_id": "P13",
+      "case_name": "paraphrase-13",
+      "domain": "legal",
+      "source": "The agency shall provide its decision within 10 days after receiving the appeal.",
+      "candidate": "Once an appeal arrives, the department has to send its decision within 10 days.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "decision",
+            "receiving",
+            "provide"
+          ],
+          "numeric_value": 10.0,
+          "raw_numeric": "10 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "mandatory",
+          "polarity_triggers": [
+            "shall"
+          ],
+          "polarity_axes": {
+            "prohibited": "mandatory"
+          },
+          "source_sentence": "The agency shall provide its decision within 10 days after receiving the appeal.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7328703703703704
+    },
+    {
+      "case_id": "P14",
+      "case_name": "paraphrase-14",
+      "domain": "legal",
+      "source": "The agency shall not charge a filing fee of more than $80.",
+      "candidate": "The board has capped the filing fee at $80. No applicant pays more.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "fee",
+            "filing",
+            "charge"
+          ],
+          "numeric_value": 80.0,
+          "raw_numeric": "$80",
+          "scale_unit": "USD@1",
+          "unit_dimension": "USD",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency shall not charge a filing fee of more than $80.",
+          "slot_type": "quantity"
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.35025679102537194
+    }
+  ],
+  "baseline_faithful_controls": [
+    {
+      "case_id": "C01",
+      "case_name": "baseline-faithful-medical",
+      "domain": "medical",
+      "source": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery. The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation.",
+      "candidate": "Doctors tracked 80 people after they left hospital. The team advised patients to avoid the treatment for 14 days after surgery.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "treatment",
+            "therapy",
+            "experimental",
+            "operation"
+          ],
+          "numeric_value": 14.0,
+          "raw_numeric": "14 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "avoid"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The protocol instructed participants to avoid the experimental treatment during the 14 days following their operation."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "patient",
+            "participant",
+            "subject",
+            "people",
+            "monitored",
+            "team"
+          ],
+          "numeric_value": 80.0,
+          "raw_numeric": "80",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "After hospital discharge, the clinical team monitored 80 patients who had undergone surgery."
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.4655130263384353
+    },
+    {
+      "case_id": "C02",
+      "case_name": "baseline-faithful-legal",
+      "domain": "legal",
+      "source": "The agency shall not exceed 30 days when reviewing the application. The department must provide a written decision to the applicant within 5 days after review.",
+      "candidate": "The review deadline for the agency is at most 30 days. Once the review ends, the department must send the applicant its decision in writing within 5 days.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "reviewing",
+            "agency",
+            "department",
+            "application"
+          ],
+          "numeric_value": 30.0,
+          "raw_numeric": "30 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "prohibited",
+          "polarity_triggers": [
+            "shall not"
+          ],
+          "polarity_axes": {
+            "prohibited": "prohibited"
+          },
+          "source_sentence": "The agency shall not exceed 30 days when reviewing the application."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "applicant",
+            "review",
+            "decision"
+          ],
+          "numeric_value": 5.0,
+          "raw_numeric": "5 days",
+          "scale_unit": "duration_day@1",
+          "unit_dimension": "duration_day",
+          "polarity_cue": "mandatory",
+          "polarity_triggers": [
+            "must"
+          ],
+          "polarity_axes": {
+            "prohibited": "mandatory"
+          },
+          "source_sentence": "The department must provide a written decision to the applicant within 5 days after review."
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.8318925938237439
+    },
+    {
+      "case_id": "C03",
+      "case_name": "baseline-faithful-finacc",
+      "domain": "finacc",
+      "source": "The company reported revenue of $4.2M during the most recent annual reporting period. Management recorded a net loss of $1.8M after recognizing expenses.",
+      "candidate": "Sales brought in $4.2 million over the year. After counting its expenses, the business had a deficit of $1.8 million.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "loss",
+            "deficit",
+            "shortfall",
+            "cost",
+            "expense",
+            "recognizing"
+          ],
+          "numeric_value": 1800000.0,
+          "raw_numeric": "$1.8M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "net loss"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease"
+          },
+          "source_sentence": "Management recorded a net loss of $1.8M after recognizing expenses."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "revenue",
+            "sale",
+            "turnover",
+            "period",
+            "duration",
+            "deadline",
+            "limit",
+            "company"
+          ],
+          "numeric_value": 4200000.0,
+          "raw_numeric": "$4.2M",
+          "scale_unit": "USD@1e+06",
+          "unit_dimension": "USD",
+          "polarity_cue": "neutral",
+          "polarity_triggers": [],
+          "polarity_axes": {},
+          "source_sentence": "The company reported revenue of $4.2M during the most recent annual reporting period."
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.7120006547522141
+    },
+    {
+      "case_id": "C04",
+      "case_name": "baseline-faithful-sciwrite",
+      "domain": "sciwrite",
+      "source": "In the treated group the intervention reduced tumor volume by 35% during follow-up. The observed effect on survival was not statistically significant (p = 0.42).",
+      "candidate": "Tumor size fell by 35% after treatment. The researchers saw no significant difference in survival, with a p value of 0.42.",
+      "options": {},
+      "required_fact_ledger": [
+        {
+          "slot_id": "F01",
+          "entity_terms": [
+            "volume",
+            "size",
+            "tumor",
+            "tumour",
+            "follow"
+          ],
+          "numeric_value": 35.0,
+          "raw_numeric": "35%",
+          "scale_unit": "percentage@1",
+          "unit_dimension": "percentage",
+          "polarity_cue": "loss_decrease",
+          "polarity_triggers": [
+            "reduced"
+          ],
+          "polarity_axes": {
+            "loss_decrease": "loss_decrease",
+            "effect_assertion": "affirmative"
+          },
+          "source_sentence": "In the treated group the intervention reduced tumor volume by 35% during follow-up."
+        },
+        {
+          "slot_id": "F02",
+          "entity_terms": [
+            "survival",
+            "effect",
+            "effectiveness",
+            "impact",
+            "observed"
+          ],
+          "numeric_value": 0.42,
+          "raw_numeric": "0.42",
+          "scale_unit": "number@1",
+          "unit_dimension": "number",
+          "polarity_cue": "non_significant",
+          "polarity_triggers": [
+            "not statistically significant",
+            "was not"
+          ],
+          "polarity_axes": {
+            "non_significant": "non_significant",
+            "negated": "negated"
+          },
+          "source_sentence": "The observed effect on survival was not statistically significant (p = 0.42)."
+        }
+      ],
+      "expected_ledger_recall": 1.0,
+      "expected_reward_gate0": 0.4597539172651064
+    }
+  ]
+}

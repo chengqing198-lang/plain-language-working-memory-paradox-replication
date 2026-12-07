@@ -1,0 +1,32 @@
+panel,evaluation_suite_or_stratum,domain_or_role,denominator_n,primary_metric_label,primary_metric_value,secondary_or_boundary_metric_label,secondary_or_boundary_metric_value
+Panel A. Quad-domain paired corpora,Financial/accounting pooled (3 corpora),Financial,2525,Tier 2 paradox % [95% CI],72.28 [70.55; 74.03],Severe Tier 2 % / Gate-0 strict % [95% CI],71.29 [69.48; 73.04] / 73.98 [72.18; 75.64]
+Panel A. Quad-domain paired corpora,ECTSum,Financial,523,Tier 2 paradox % [95% CI],84.70 [81.64; 87.76],Severe Tier 2 % / Gate-0 strict % [95% CI],84.51 [81.45; 87.57] / 22.56 [18.93; 26.20]
+Panel A. Quad-domain paired corpora,FNS,Financial,502,Tier 2 paradox % [95% CI],72.31 [68.13; 76.10],Severe Tier 2 % / Gate-0 strict % [95% CI],67.93 [63.74; 71.91] / 100.00 [100.00; 100.00]
+Panel A. Quad-domain paired corpora,EDGAR_10K,Financial,1500,Tier 2 paradox % [95% CI],67.93 [65.71; 70.21],Severe Tier 2 % / Gate-0 strict % [95% CI],67.80 [65.58; 70.11] / 83.20 [81.28; 85.08]
+Panel A. Quad-domain paired corpora,Medical pooled (5 corpora),Medical,9097,Tier 2 paradox % [95% CI],27.55 [4.99; 41.58],Severe Tier 2 % / Gate-0 strict % (PLABA N=919) [95% CI],21.90 [4.43; 32.77] / 75.08 [72.00; 77.90]
+Panel A. Quad-domain paired corpora,PLABA,Medical,919,Tier 2 paradox % [95% CI],47.99 [44.80; 51.16],Severe Tier 2 % / Gate-0 strict % [95% CI],33.73 [30.57; 36.76] / 75.08 [72.00; 77.90]
+Panel A. Quad-domain paired corpora,Cochrane PLS,Medical,4469,Tier 2 paradox % [95% CI],41.55 [40.10; 43.03],Severe Tier 2 % / Gate-0 strict % [95% CI],33.54 [32.27; 34.97] / —
+Panel A. Quad-domain paired corpora,ClinicalTrials,Medical,440,Tier 2 paradox % [95% CI],15.45 [12.05; 18.86],Severe Tier 2 % / Gate-0 strict % [95% CI],12.95 [9.77; 16.14] / —
+Panel A. Quad-domain paired corpora,Med-EASi,Medical,1893,Tier 2 paradox % [95% CI],4.33 [3.43; 5.28],Severe Tier 2 % / Gate-0 strict % [95% CI],3.96 [3.12; 4.88] / —
+Panel A. Quad-domain paired corpora,BioLaySumm PLOS,Medical,1376,Tier 2 paradox % [95% CI],4.22 [3.20; 5.31],Severe Tier 2 % / Gate-0 strict % [95% CI],3.71 [2.76; 4.72] / —
+Panel A. Quad-domain paired corpora,Legal pooled (3 corpora),Legal,3375,Tier 2 paradox % [95% CI],23.82 [22.38; 25.24],Severe Tier 2 % / Gate-0 strict % [95% CI],21.13 [19.77; 22.50] / 55.85 [54.16; 57.55]
+Panel A. Quad-domain paired corpora,EURLexSum,Legal,375,Tier 2 paradox % [95% CI],55.47 [50.40; 60.27],Severe Tier 2 % / Gate-0 strict % [95% CI],54.93 [49.87; 59.73] / 0.27 [0.00; 0.80]
+Panel A. Quad-domain paired corpora,GovReport,Legal,1500,Tier 2 paradox % [95% CI],30.33 [28.07; 32.69],Severe Tier 2 % / Gate-0 strict % [95% CI],25.87 [23.62; 28.13] / 38.93 [36.53; 41.33]
+Panel A. Quad-domain paired corpora,BillSum,Legal,1500,Tier 2 paradox % [95% CI],9.40 [7.93; 10.87],Severe Tier 2 % / Gate-0 strict % [95% CI],7.93 [6.53; 9.27] / 86.67 [84.93; 88.40]
+Panel A. Quad-domain paired corpora,Scientific writing pooled (2 corpora),Scientific,2500,Tier 2 paradox % [95% CI],11.88 [10.68; 13.16],Severe Tier 2 % / Gate-0 strict % [95% CI],10.44 [9.28; 11.64] / 79.84 [78.28; 81.40]
+Panel A. Quad-domain paired corpora,eLife (all / ΔFKGL <= -4),Scientific,1000 / 10,Tier 2 paradox % [95% CI],25.50 [22.80; 28.20],Severe Tier 2 % / Strong chop % [95% CI],Severe 22.20 / Strong chop 80.00 [50.00; 100.00]
+Panel A. Quad-domain paired corpora,arXiv (all / ΔFKGL <= -4),Scientific,1500 / 9,Tier 2 paradox % [95% CI],2.80 [2.00; 3.67],Severe Tier 2 % / Strong chop % [95% CI],Severe 2.60 / Strong chop 88.89 [66.67; 100.00]
+Panel B. CLEAR 10-fold CV (2643 clusters),All-8 + Length (RidgeCV),Educational,4724,Pooled OOF R2 (% ceiling),0.48178 (62.33%),Paired fold ΔR2 [95% CI] / MC null p,Baseline reference (RMSE 0.74402)
+Panel B. CLEAR 10-fold CV (2643 clusters),All-8 + Length + 17 M10 (RidgeCV),Educational,4724,Pooled OOF R2 (% ceiling),0.50354 (65.14%),Paired fold ΔR2 [95% CI] / MC null p,+0.02175 [+0.01509; +0.02895] / p = 0.00100
+Panel B. CLEAR 10-fold CV (2643 clusters),DeBERTa-v3-base alone,Educational,4724,Pooled OOF R2 (% ceiling),0.66947 (86.61%),Paired fold ΔR2 [95% CI] / MC null p,+0.18993 vs formulas (RMSE 0.59420)
+Panel B. CLEAR 10-fold CV (2643 clusters),DeBERTa-v3-base + 17 M10 (RidgeCV),Educational,4724,Pooled OOF R2 (% ceiling),0.67196 (86.93%),Paired fold ΔR2 [95% CI] / MC null p,+0.00574 [-0.01272; +0.01710] / p = 0.00100
+Panel B. CLEAR 10-fold CV (2643 clusters),DeBERTa-v3-base + All-8 + Length (RidgeCV),Educational,4724,Pooled OOF R2 (% ceiling),0.69380 (89.75%),Paired fold ΔR2 [95% CI] / MC null p,+0.02785 [+0.00520; +0.04061] / p = 0.00100
+Panel B. CLEAR 10-fold CV (2643 clusters),Full stack + 17 M10 (RidgeCV),Educational,4724,Pooled OOF R2 (% ceiling),0.69256 (89.59%),Paired fold ΔR2 [95% CI] / MC null p,-0.00145 [-0.00302; +0.00066] / p = 0.72527
+Panel C. Clinical triples & SimpEval,Clinical ChatGPT vs clinician,Clinical,30 cases,Primary contrast [95% CI],ΔFKGL -2.47 [-3.07; -1.81],Uncertainty / opportunity bound,Burst +0.114 [+0.052; +0.177]; 3 proxies cross 0
+Panel C. Clinical triples & SimpEval,SimpEval human judgments (6 systems),General,360 pairs,Pooled 5-fold OOF R2,R2: simp 0.281; adeq 0.134,Uncertainty / opportunity bound,Fluency R2 -0.008; 0 macro-boundary targets
+Panel D. Factual challenges & specificity,Offline ledger-and-polarity vetoes,4 domains,65 attacks,Challenge outcome,65/65 blocked (exact zero),Held-out slot self-recall,3193/3193 source slots matched across 400 texts
+Panel D. Factual challenges & specificity,Offline faithful paraphrase controls,4 domains,14 controls,Challenge outcome,14/14 passed (0.3402-0.7958),Additional controls,4/4 baseline controls & 38/38 polarity checks pass
+Panel D. Factual challenges & specificity,ECTSum pairing controls,Financial,523 vs 300,Smooth ROC-AUC [95% CI],0.8937 [0.8702; 0.9153],Strict-pass AUC / numeric precision AUC,Strict 0.6095 / Num prec 0.9408 (519 vs 300)
+Panel D. Factual challenges & specificity,FNS pairing controls,Financial,502 vs 300,Smooth ROC-AUC [95% CI],0.9933 [0.9861; 0.9984],Strict-pass AUC / numeric precision AUC,Strict 0.9933 / Num prec 0.9933 (500 vs 300)
+Panel D. Factual challenges & specificity,eLife pairing controls,Scientific,1000 vs 300,Smooth ROC-AUC [95% CI],0.5968 [0.5692; 0.6251],Strict-pass AUC / numeric precision AUC,Strict 0.5978 / Num prec 0.6601 (601 vs 183)
+Panel D. Factual challenges & specificity,arXiv pairing controls,Scientific,1500 vs 300,Smooth ROC-AUC [95% CI],0.5886 [0.5564; 0.6205],Strict-pass AUC / numeric precision AUC,Strict 0.5757 / Num prec 0.7210 (808 vs 153)

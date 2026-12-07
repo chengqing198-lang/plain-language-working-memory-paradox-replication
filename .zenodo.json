@@ -1,0 +1,41 @@
+{
+  "title": "Can editors catch a changed fact in a fluent rewrite? (Replication Package v1.0.0)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-07",
+  "access_right": "open",
+  "license": "MIT",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Wang, Chenchen",
+      "affiliation": "Center for Integrative Conservation & Yunnan Key Laboratory for Conservation of Tropical Rainforests and Asian Elephants, Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences; Yunnan International Joint Laboratory of Southeast Asia Biodiversity Conservation; University of Chinese Academy of Sciences",
+      "orcid": "0009-0005-4884-3861"
+    }
+  ],
+  "description": "Self-contained offline replication archive for 'Can editors catch a changed fact in a fluent rewrite?' Bundles the slot-bound ledger-and-polarity Gate-0 verifier, document-wide typed numeric membership and smooth scoring verifier, 17-feature M10 pure discourse and DualScaleWMBE CPU operators with frozen weights, 65 adversarial attack cases and 14 faithful plain-language paraphrase controls, audited JSON receipts across 13 public corpora (17,497 records / 17,459 unique pairs), CLEAR 10-fold author-disjoint CV (N = 4,724), 30 paired clinical cases, SimpEval (360 pairs), 1,200 mismatched specificity controls, pure-vector publication figures, and automated offline verification and unit tests.",
+  "keywords": [
+    "plain-language rewriting",
+    "factual verification",
+    "readability",
+    "working memory",
+    "editorial review",
+    "Gate-0 verifier",
+    "clinical communication",
+    "scientific communication",
+    "CLEAR corpus",
+    "SimpEval"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/chengqing198-lang/plain-language-working-memory-paradox-replication",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24832556",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

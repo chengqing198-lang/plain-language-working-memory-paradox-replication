@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, benchmark data, or verification suite, please cite it using these metadata."
+type: software
+title: "Can editors catch a changed fact in a fluent rewrite? Replication Package"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/chengqing198-lang/plain-language-working-memory-paradox-replication"
+url: "https://github.com/chengqing198-lang/plain-language-working-memory-paradox-replication"
+authors:
+  - family-names: Wang
+    given-names: Chenchen
+    orcid: "https://orcid.org/0009-0005-4884-3861"
+    email: "wangchengzhi22@mails.ucas.ac.cn"
+    affiliation: "Xishuangbanna Tropical Botanical Garden, Chinese Academy of Sciences; University of Chinese Academy of Sciences"
+keywords:
+  - plain-language rewriting
+  - factual verification
+  - readability
+  - working memory
+  - editorial review
+  - Gate-0 verifier
+  - clinical communication
+  - scientific communication
+  - CLEAR corpus
+  - SimpEval
+abstract: >-
+  Self-contained offline replication package for "Can editors catch a changed fact in a
+  fluent rewrite?" Includes the slot-bound ledger-and-polarity Gate-0 verifier, the
+  document-wide typed numeric membership and smooth scoring verifier, the 17-feature M10
+  pure discourse and DualScaleWMBE CPU operator suite, all 65 adversarial attack cases and
+  14 faithful plain-language paraphrase controls, audited benchmark receipts across 13
+  public paired corpora (17,497 records / 17,459 unique pairs), CLEAR author-disjoint
+  10-fold CV (N = 4,724), 30 paired clinical cases, SimpEval (360 pairs), and 1,200
+  mismatched specificity controls, together with publication-grade vector figures.
